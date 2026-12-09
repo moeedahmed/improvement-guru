@@ -90,6 +90,13 @@ Complete the current task with the minimum sufficient change.
 
 ---
 
+## Session Workflow
+
+- Hands-on work runs one session per task or problem.
+- Every session starts from the product's GitHub issue.
+- Every session ends by updating that issue and its status on the Guru products board (`https://github.com/users/moeedahmed/projects/2`).
+- Write durable decisions into this repository's `CLAUDE.md`/`AGENTS.md` or `docs/` — nothing that matters lives only in a chat.
+
 ## Compatibility
 
 `CLAUDE.md` is a symlink to this file for Claude Code compatibility. Do not
