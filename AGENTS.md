@@ -116,3 +116,7 @@ Applies to every EM Gurus product. Where this file says something stricter above
 - **Messages to Moeed:** first line is the point, plain English, short bullets. When done, give a short summary and close your own thread.
 - **Marketing voice:** anything written as Moeed or for the public follows the `moeed-voice` skill; posting or sending it still needs his yes.
 <!-- product-standard:end -->
+
+## Tracking work (Moeed, 11 Dec 2026, Linear PRO-87)
+
+Tie every coding session in this repo to one GitHub issue here, and close it from the PR (`Fixes #n`). Log follow-ups as issues in this repo, never in a local to-do, TODO or plan file, the agent's own task list or Google Tasks (Google Tasks holds only Moeed's own to-dos). In-session checklists are fine while working. Non-code agent work goes in Linear (team PRO, the owning bot's label).
