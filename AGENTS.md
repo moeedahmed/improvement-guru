@@ -20,7 +20,7 @@ Agent-native, local-first healthcare quality-improvement (QI) and clinical audit
 
 ## 4. Where things live
 - **Agent notes:** this `AGENTS.md` (`CLAUDE.md` removed; Claude Code v2.1.277+, Codex, Cursor, and Antigravity read `AGENTS.md` natively).
-- **To-do list:** this repo's GitHub Issues and the Guru products board (`https://github.com/users/moeedahmed/projects/2`).
+- **To-do list:** Track new work in the Linear Products team under Improvement Guru. Search for an existing issue first. Use its identifier in the branch and PR. Update its status and record the outcome in Linear. Leave historical GitHub issues and the board unchanged.
 - **Big picture:** GBrain `20-wiki/areas/products`.
 - **Key repo files:** `improvement_guru/{charts,deid,scaffold,sources,paths}.py`, `improvement_guru/cli.py`, `SAFETY.md`, `WHAT-GOOD-LOOKS-LIKE.md`, `docs/ARCHITECTURE.md`, `docs/AGENT_INTERFACE.md`, `docs/RELEASE_PROCESS.md`, `docs/RELEASE_READINESS.md`, `docs/rollback.md`, `scripts/verify_changed.sh`, `scripts/verify_release.sh`.
 
@@ -32,7 +32,7 @@ Agent-native, local-first healthcare quality-improvement (QI) and clinical audit
 At the end of every Mac session:
 1. Check that `AGENTS.md` is still current.
 2. Add any new durable decision (with date) to section 5 and update any changed section above.
-3. Update the owning GitHub issue and its status on the Guru products board (`https://github.com/users/moeedahmed/projects/2`).
+3. Update the Linear Products issue with its status and verification results.
 
 ---
 
@@ -99,8 +99,8 @@ Complete the current task with the minimum sufficient change.
 ## Session Workflow
 
 - Hands-on work runs one session per task or problem.
-- Every session starts from the product's GitHub issue.
-- Every session ends by updating that issue and its status on the Guru products board (`https://github.com/users/moeedahmed/projects/2`), and checking that `AGENTS.md` is current.
+- Start each session from the matching Linear Products issue.
+- Finish by updating that Linear issue and checking that `AGENTS.md` is current.
 - Write durable decisions into this repository's `AGENTS.md` (section 5) or `docs/` — nothing that matters lives only in a chat.
 - Do not add `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`; `AGENTS.md` is the sole repo instructions file.
 
