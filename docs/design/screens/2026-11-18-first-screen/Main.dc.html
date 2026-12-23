@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Improvement Guru proposed first screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eef1f4}
+a{color:#0b57b0}a:hover{color:#083d7c}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1c2128; padding: 24px 16px 64px; display: flex; flex-direction: column; align-items: center; gap: 28px">
+
+<div style="width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #1a6b46">Mock-up for approval. The proposed README opening and terminal guidance are unimplemented.</div>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700">Goal: a doctor can say what this is, and what to type first</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #454c56">One agent found the tagged install missing from the main README and received no next step after <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px">new</code>. This branch adds install instructions. The proposal moves the reader's first action higher. It is a judgement from that one walkthrough, not from usage data.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #454c56">Part 1 is the top of the public GitHub page. Part 2 is what the tool would print after the first command. Only the order and the opening words change. The safety sentence is the existing one, word for word.</p>
+</div>
+
+<div style="width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 600; color: #454c56">Part 1. Proposed top of the GitHub page</div>
+<div style="background: #ffffff; border: 1px solid #d0d7de; border-radius: 10px; padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; color: #59636e; font-family: 'JetBrains Mono', ui-monospace, monospace">README.md</div>
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; padding-bottom: 10px; border-bottom: 1px solid #d8dee4">Improvement Guru</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; font-weight: 500">
+<span style="background: #1f6f43; color: #ffffff; padding: 3px 8px; border-radius: 4px">CI passing</span>
+<span style="background: #1d5fa8; color: #ffffff; padding: 3px 8px; border-radius: 4px">Python 3.11 to 3.14</span>
+<span style="background: #1f6f43; color: #ffffff; padding: 3px 8px; border-radius: 4px">Licence MIT</span>
+<span style="background: #9a4a00; color: #ffffff; padding: 3px 8px; border-radius: 4px">Version v0.1.0</span>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 600">An MIT-licensed, open-source command-line toolkit for doctors and QI teams starting a quality improvement project or clinical audit.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">It runs on your own computer and gives you three things:</p>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px">
+<li><strong>A project folder.</strong> Creates nine files, including a source map: a charter, PDSA log, driver diagram, data collection spec, audit standards and three checklists, plus the source map that points to primary QI and audit sources for the UK, US, Canada, Australia or a global set.</li>
+<li><strong>A run-chart check.</strong> Adds shift and trend annotations to a CSV of synthetic or fully de-identified measurements.</li>
+<li><strong>An identifier scan.</strong> <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px">deid scan</code> reports supported identifier patterns. <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px">deid redact</code> can write a separate copy.</li>
+</ul>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Once installed, the CLI runs locally without an account, telemetry, AI calls or internet access.</p>
+<div style="border-left: 4px solid #d0d7de; padding: 2px 0 2px 16px; font-size: 17px; line-height: 1.55; color: #454c56">This is an educational scaffold. It is not an information governance tool of record, not clinical decision support, not a governance approval tool, and not reliable de-identification for real patient data.</div>
+<h3 style="margin: 8px 0 0; font-size: 24px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid #d8dee4">Start here</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Needs Python 3.11 or newer, Git, and internet access for the install.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Improvement Guru is not on PyPI yet, so install the tagged release from GitHub, then create your first project and see the sources behind it. Start in a new, empty folder.</p>
+<h4 style="margin: 4px 0 0; font-size: 18px; font-weight: 600">macOS or Linux</h4>
+<pre style="margin: 0; background: #f6f8fa; border-radius: 8px; padding: 14px 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.6; overflow-x: auto; white-space: pre">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install "git+https://github.com/moeedahmed/improvement-guru.git@v0.1.0"
+improvement-guru new my_audit --profile uk
+improvement-guru sources show uk</pre>
+<h4 style="margin: 4px 0 0; font-size: 18px; font-weight: 600">Windows</h4>
+<pre style="margin: 0; background: #f6f8fa; border-radius: 8px; padding: 14px 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.6; overflow-x: auto; white-space: pre">py -m venv .venv
+.venv\Scripts\python -m pip install "git+https://github.com/moeedahmed/improvement-guru.git@v0.1.0"
+.venv\Scripts\improvement-guru new my_audit --profile uk
+.venv\Scripts\improvement-guru sources show uk</pre>
+<h4 style="margin: 4px 0 0; font-size: 18px; font-weight: 600">When you have your own figures</h4>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; font-weight: 600">Use only synthetic or already fully de-identified files.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #454c56">These are examples. Replace the example file and column names with your own. On Windows, start each command with <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px">.venv\Scripts\</code>.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<div style="display: flex; flex-direction: column; gap: 4px"><span>Check a run chart</span><code style="background: #f6f8fa; border-radius: 6px; padding: 6px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; overflow-x: auto; white-space: pre">improvement-guru charts run-chart synthetic_figures.csv --value-column your_column --out checked.csv</code></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span>Scan a file for identifier patterns</span><code style="background: #f6f8fa; border-radius: 6px; padding: 6px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; overflow-x: auto; white-space: pre">improvement-guru deid scan synthetic_export.csv</code></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #454c56">Building with AI agents? Read <a href="#part2">docs/AGENT_INTERFACE.md</a> and the skill guides. The existing picture moves here, below "Start here", and every existing section below Install stays as it is.</p>
+</div>
+</div>
+
+<div id="part2" style="width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 600; color: #454c56">Part 2. Proposed output of the first command</div>
+<div style="align-self: flex-start; font-size: 14px; font-weight: 600; background: #fff4e5; color: #8a4500; border: 1px solid #f0c890; border-radius: 6px; padding: 4px 10px">Proposed terminal output. <code style="font-family: 'JetBrains Mono', ui-monospace, monospace">v0.1.0</code> prints the file list only.</div>
+<div style="background: #14181d; border-radius: 10px; padding: 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.65; color: #e6edf3; overflow-x: auto; white-space: pre">$ improvement-guru new my_audit --profile uk
+my_audit/charter.md
+my_audit/pdsa-log.md
+my_audit/driver-diagram.md
+my_audit/data-collection-spec.md
+my_audit/audit-standards.md
+my_audit/ig-caldicott.md
+my_audit/deid-checklist.md
+my_audit/qip-registration.md
+my_audit/source-map.md
+<span style="color: #7ee2a8">
+Created 9 files in my_audit (profile: uk).
+Next:
+  1. Open my_audit/charter.md and write your aim.
+  2. Read my_audit/source-map.md for the sources behind this profile.
+  3. Before collecting data, confirm your local governance route
+     and review the registration, information-governance and
+     de-identification checklists. Keep patient-identifiable
+     data out of this toolkit.</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #454c56">Green lines are new. The file list above is what <code style="font-family: 'JetBrains Mono', ui-monospace, monospace">v0.1.0</code> printed when run from a fresh folder on macOS on 18 Nov 2026. The green lines would appear only when both the normal output and the error output go to a terminal. If either is redirected or captured, as by a script or agent, the tool prints only the list of files. The folder name, profile and file count come from the run.</p>
+</div>
+
+<div style="width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 10px">
+<details style="background: #ffffff; border: 1px solid #d0d7de; border-radius: 10px; padding: 14px 18px">
+<summary style="font-size: 16px; font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center">What the top of the page said at the 18 Nov walkthrough</summary>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px; font-size: 16px; line-height: 1.55; color: #454c56">
+<p style="margin: 0">Four badges, the last one reading "status: release candidate", then a large picture, then:</p>
+<p style="margin: 0; color: #1c2128">Improvement Guru is an agent-native, local-first healthcare quality-improvement toolkit for building source-grounded QIP and audit project scaffolds without using patient data.</p>
+<p style="margin: 0; color: #1c2128">It gives clinicians, QI teams, and agent builders a tested open-source foundation for safe improvement work: country source profiles, synthetic examples, copyable agent skill guides, lightweight run-chart annotation, and deterministic safety checks.</p>
+<p style="margin: 0">The first thing to type is a seven-line block that copies the whole code repository. The safety sentence sits two sections further down.</p>
+</div>
+</details>
+</div>
+
+<div style="width: 100%; max-width: 780px; background: #ffffff; border: 1px solid #d0d7de; border-radius: 10px; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">How to test</h3>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px">
+<li>Proposed timed check: read Part 1 once, as a colleague who has never heard of the tool. After 30 seconds, can you say what it is, who it is for and what to type first? The result describes one reader.</li>
+<li>Check the two install blocks. The macOS block was run from a fresh folder against <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px">v0.1.0</code> on 18 Nov 2026 and created the nine files shown in Part 2. The Windows block was not run here.</li>
+<li>Check the three bullets. Does any of them promise more than the tool does today?</li>
+<li>Check the grey safety sentence. It should be the one already on the page, moved up and not reworded.</li>
+<li>Read the green lines in Part 2. Are these the three next steps you would give a colleague?</li>
+<li>If it reads right, approve it in the thread. I then build it, and you check the real page on GitHub before it goes live.</li>
+</ol>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
