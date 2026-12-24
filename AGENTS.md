@@ -22,6 +22,7 @@ Agent-native, local-first healthcare quality-improvement (QI) and clinical audit
 - **Agent notes:** this `AGENTS.md` (`CLAUDE.md` removed; Claude Code v2.1.277+, Codex, Cursor, and Antigravity read `AGENTS.md` natively).
 - **To-do list:** this repo's GitHub Issues and the Guru products board (`https://github.com/users/moeedahmed/projects/2`).
 - **Big picture:** GBrain `20-wiki/areas/products`.
+- **Product, threat model, verify:** [docs/PRODUCT.md](docs/PRODUCT.md), [docs/SECURITY.md](docs/SECURITY.md), [verify skill](.claude/skills/verify/SKILL.md) (run before calling a change done, and as the local merge gate).
 - **Key repo files:** `improvement_guru/{charts,deid,scaffold,sources,paths}.py`, `improvement_guru/cli.py`, `SAFETY.md`, `WHAT-GOOD-LOOKS-LIKE.md`, `docs/ARCHITECTURE.md`, `docs/AGENT_INTERFACE.md`, `docs/RELEASE_PROCESS.md`, `docs/RELEASE_READINESS.md`, `docs/rollback.md`, `scripts/verify_changed.sh`, `scripts/verify_release.sh`.
 
 ## 5. Dated decisions log
