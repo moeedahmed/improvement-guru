@@ -1,5 +1,7 @@
 # Product
 
+**New here? Read [AGENTS.md](../AGENTS.md) first.** To check a change: `./scripts/verify_changed.sh`, then open a pull request; GitHub's own checks must pass too. Releases follow [RELEASE_PROCESS.md](RELEASE_PROCESS.md), and tags or public announcements need Moeed's explicit approval.
+
 ## Goal
 
 A local, open-source starting point for healthcare quality improvement and clinical audit: project scaffolds grounded in named sources, run-chart annotation, and assistive identifier checks, from one command line.
