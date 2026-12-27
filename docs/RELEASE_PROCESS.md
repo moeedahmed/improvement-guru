@@ -15,10 +15,13 @@ fail-closed rule: no green checks, no merge.
 `scripts/release_check.py --install-smoke` and
 `scripts/check_sources.py --dry-run`.
 
-All 12 required checks must pass on the PR's merge result with up-to-date
-`main`, enforced through strict required-check protection. If `main` moves,
-update the PR and wait for fresh green checks before merging; branch-only or
-older green results are insufficient.
+Branch protection requires 13 checks: these 12 jobs, and `mac-local-gate`, a
+status the maintainer posts after the
+[verify gate](../.claude/skills/verify/SKILL.md) and a secret scan pass on the
+PR's head commit. All 13 must pass with the PR up to date with `main`, enforced
+through strict required-check protection. If `main` moves, update the PR and
+wait for fresh green checks before merging; branch-only or older green results
+are insufficient.
 
 ## Release permission and recovery
 

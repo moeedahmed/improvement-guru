@@ -13,7 +13,7 @@ git revert <bad-commit-sha>    # new commit that undoes it, never rewrite histor
 ./scripts/verify_release.sh    # confirm the revert is green before pushing
 ```
 
-## Bad published release (PyPI / GitHub release)
+## Bad published release (GitHub release)
 
 Improvement Guru has no auto-update or live install; users pin a version. There is
 no in-place "unpublish" story:

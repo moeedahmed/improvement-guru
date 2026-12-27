@@ -46,7 +46,7 @@ The source freshness dry-run lists URLs only. Before an actual public release, r
 python3 scripts/check_sources.py
 ```
 
-The Australian Commission NSQHS Standards page is browser-verified as live on 2026-07-05. It may still report a `NOTE` in the command-line source checker because the official site can time out for CLI clients; this is expected and should not block release when the browser verification remains current.
+The Australian Commission NSQHS Standards page was last browser-verified as live on 2026-07-05, and direct checks were blocked on 2026-10-01 (see the [source audit](source-freshness-audit-2026-10-01.md)). It needs a fresh browser check before the next public release. It may still report a `NOTE` in the command-line source checker because the official site can time out for CLI clients; a `NOTE` alone should not block release once that browser check is current.
 
 ## Synthetic Demo Proof
 

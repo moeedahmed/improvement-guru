@@ -31,7 +31,8 @@ Run the tests for the files touched:
 | `improvement_guru/scaffold.py`, `templates/` | `python3 -m pytest -q tests/test_scaffold.py` |
 | `improvement_guru/sources.py`, `standards/` | `python3 -m pytest -q tests/test_sources.py` |
 | `improvement_guru/cli.py` | `python3 -m pytest -q tests/test_agent_interface.py` |
-| `pyproject.toml`, `MANIFEST.in`, `paths.py` | `python3 -m pytest -q tests/test_packaging.py` |
+| `improvement_guru/paths.py` | `python3 -m pytest -q tests/test_paths.py` |
+| `pyproject.toml`, `MANIFEST.in` | `python3 -m pytest -q tests/test_packaging.py` |
 | `scripts/`, `skills/`, `examples/` | `python3 -m pytest -q tests/test_release_check.py` |
 
 `./scripts/verify_changed.sh` is the quick whole-repo gate.

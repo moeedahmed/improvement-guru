@@ -4,7 +4,7 @@ Improvement Guru is a local educational scaffold, not a patient-data processing 
 
 ## Supported Versions
 
-The project is still a public-release candidate. No published support window exists yet.
+The first release, v0.1.0, was published on 16 October 2026. No published support window exists yet.
 
 ## Reporting Issues
 
