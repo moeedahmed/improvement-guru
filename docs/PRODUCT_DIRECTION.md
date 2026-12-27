@@ -20,4 +20,4 @@ This document captures durable product scope and safety invariants for `improvem
 
 - Public repository with strict `main` branch protection and required OS x Python CI checks.
 - Run `./scripts/verify_changed.sh` after every change and `./scripts/verify_release.sh` before tagging a release (`docs/RELEASE_PROCESS.md`).
-- Keep third-party source links current (`scripts/check_sources.py --dry-run`) and maintain an explicit security contact and release notes before PyPI publication.
+- Keep third-party source links current (`python3 scripts/check_sources.py`; `--dry-run` only lists the URLs) and maintain an explicit security contact and release notes before PyPI publication.
