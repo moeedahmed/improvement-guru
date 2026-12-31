@@ -162,4 +162,6 @@ Keep logs in a temp folder. Do not commit them.
 
 At most 3 attempts per failing test, then stop and report the root cause and options. Never skip, weaken or delete a test to get a pass. Say what was not covered: this run uses one Python version on one operating system (CI covers Windows, Linux and macOS on 3.11 to 3.14), and does not check that source links are live.
 
+When a bug gets past these checks (found in review, by Moeed, by a QA agent or live), its fix PR says why they missed it, such as never running the app, a wrong test or a missing kind of input. It also adds the cheapest lasting guard: a property test, a lint rule or a step in this file.
+
 Clean up only processes this run started, by PID.
