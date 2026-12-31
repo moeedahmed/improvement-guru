@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from hypothesis import given, strategies as st
+
 import improvement_guru.deid as deid
 from improvement_guru.deid import redact_text, scan_text
 
@@ -180,9 +182,25 @@ def test_non_ascii_digits_are_still_flagged_as_identifiers():
     )
 
 
-def test_normalised_digits_maps_non_ascii_digits_to_ascii():
-    assert deid._normalised_digits("1١2٢3٣") == "112233"
-    assert deid._normalised_digits("²") == ""
+@given(
+    digits=st.sampled_from(["9990000018", "9990000050"]),
+    arabic=st.lists(st.booleans(), min_size=10, max_size=10),
+    separator=st.sampled_from(["", " ", "-", "\t"]),
+    alias=st.text(alphabet="abcdefghijklmnopqrstuvwxyz0123456789", min_size=1, max_size=24),
+)
+def test_redaction_removes_synthetic_identifiers_and_preserves_other_fields(
+    digits, arabic, separator, alias
+):
+    mixed = "".join("٠١٢٣٤٥٦٧٨٩"[int(d)] if use_arabic else d for d, use_arabic in zip(digits, arabic))
+    nhs = separator.join((mixed[:3], mixed[3:6], mixed[6:]))
+    email = f"test+{alias}@example.org"
+    row = f"ward²,{nhs},{email},complete\n"
+
+    assert [(f.finding_type, f.value) for f in scan_text(row)] == [
+        ("NHS_NUMBER", nhs),
+        ("EMAIL_ADDRESS", email),
+    ]
+    assert redact_text(row) == "ward²,[NHS_NUMBER],[EMAIL_ADDRESS],complete\n"
 
 
 def test_dob_like_dates_use_full_calendar_bounds(monkeypatch):
