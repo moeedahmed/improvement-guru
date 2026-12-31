@@ -14,7 +14,6 @@ Python 3.11 to 3.14, Git, `gitleaks`, and network access for the install. There 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install --upgrade pip setuptools wheel
 python3 -m pip install -e ".[dev]" bandit pip-audit
 ```
 
@@ -22,7 +21,8 @@ The install smoke test builds without network access, so at least one Python 3.1
 
 ## While working
 
-Run the tests for the files touched:
+If available, use the external `select-tests.py` helper to select tests for changed files.
+Otherwise use the table below. Run the full gate before handoff.
 
 | Touched | Command |
 | --- | --- |
@@ -36,6 +36,13 @@ Run the tests for the files touched:
 | `scripts/`, `skills/`, `examples/` | `python3 -m pytest -q tests/test_release_check.py` |
 
 `./scripts/verify_changed.sh` is the quick whole-repo gate.
+
+## Test-growth cap
+
+Baseline from `wc -l improvement_guru/*.py` and `wc -l tests/*.py` is 1,093 implementation
+lines and 1,389 test lines (1.27× tests per implementation line). Aim for a soft cap
+of 1.0× on new work. Explain extra coverage for safety or regressions and keep
+behavioural tests even when the ratio exceeds the cap.
 
 ## Run the app
 
@@ -75,10 +82,15 @@ gitleaks git . --redact --log-opts="origin/main..HEAD"
 ```sh
 tmp=$(mktemp -d)
 py=$(command -v python3.14 || command -v python3.13 || command -v python3.12 || command -v python3.11)
-"$py" -m venv "$tmp/venv"
-export PATH="$tmp/venv/bin:$PATH" PIP_NO_CACHE_DIR=1
-python3 -m pip install -q --upgrade pip setuptools wheel
-python3 -m pip install -q -e ".[dev]" bandit pip-audit
+if command -v uv >/dev/null 2>&1; then
+  export UV_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/uv"
+  uv venv --python "$py" "$tmp/venv"
+  uv pip install --python "$tmp/venv/bin/python" -e ".[dev]" pip setuptools wheel bandit pip-audit
+else
+  "$py" -m venv "$tmp/venv"
+  "$tmp/venv/bin/python" -m pip install -q -e ".[dev]" setuptools wheel bandit pip-audit
+fi
+export PATH="$tmp/venv/bin:$PATH"
 
 python3 -m bandit -r improvement_guru -q & bandit_pid=$!
 python3 -m pip_audit --skip-editable --cache-dir "$tmp/pip-audit" & audit_pid=$!
@@ -106,6 +118,34 @@ grep -qE 'shifts=[1-9]' "$flow/chart.txt"
 grep -q qip_shift_signal "$flow/run_chart.csv"
 echo "== gate OK: $flow =="
 ```
+
+## Post-merge live QA
+
+From the merged checkout with its CLI installed as in Setup, run this offline
+probe using only the synthetic examples.
+
+```sh
+set -eu
+flow=$(mktemp -d)
+improvement-guru new "$flow/my_audit" --profile uk
+test -s "$flow/my_audit/source-map.md"
+rc=0
+improvement-guru deid scan examples/synthetic_ward_audit.csv > "$flow/scan.txt" || rc=$?
+cat "$flow/scan.txt"
+test "$rc" -eq 1
+grep -q NHS_NUMBER "$flow/scan.txt"
+improvement-guru deid redact examples/synthetic_ward_audit.csv --out "$flow/redacted.csv"
+test -s "$flow/redacted.csv"
+if grep -qE '999 000 0018|alex\.fake@example\.nhs\.uk' "$flow/redacted.csv"; then exit 1; fi
+improvement-guru charts run-chart examples/synthetic_ed_flow_qip.csv \
+  --value-column median_time_to_initial_assessment_minutes --date-column week \
+  --baseline-points 4 --out "$flow/run_chart.csv" > "$flow/chart.txt"
+grep -qE 'shifts=[1-9]' "$flow/chart.txt"
+grep -q qip_shift_signal "$flow/run_chart.csv"
+```
+
+If the external QA runner is installed, replace `<SHA>` with the merged commit in
+`post-merge-live-qa.py --repo moeedahmed/improvement-guru --commit <SHA> --base main --from-skill`.
 
 ## Evidence to return
 
