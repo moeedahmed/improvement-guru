@@ -27,13 +27,14 @@ Otherwise use the table below. Run the full gate before handoff.
 | Touched | Command |
 | --- | --- |
 | `improvement_guru/charts.py` | `python3 -m pytest -q tests/test_charts.py` |
-| `improvement_guru/deid.py` | `python3 -m pytest -q tests/test_deid.py` |
+| `improvement_guru/deid.py` | `python3 -m pytest -q tests/test_deid.py tests/test_redaction_properties.py` |
 | `improvement_guru/scaffold.py`, `templates/` | `python3 -m pytest -q tests/test_scaffold.py` |
 | `improvement_guru/sources.py`, `standards/` | `python3 -m pytest -q tests/test_sources.py` |
 | `improvement_guru/cli.py` | `python3 -m pytest -q tests/test_agent_interface.py` |
 | `improvement_guru/paths.py` | `python3 -m pytest -q tests/test_paths.py` |
 | `pyproject.toml`, `MANIFEST.in` | `python3 -m pytest -q tests/test_packaging.py` |
 | `scripts/`, `skills/`, `examples/` | `python3 -m pytest -q tests/test_release_check.py` |
+| `.claude/skills/verify/SKILL.md` | `python3 -m pytest -q tests/test_verify_skill.py` |
 
 `./scripts/verify_changed.sh` is the quick whole-repo gate.
 
