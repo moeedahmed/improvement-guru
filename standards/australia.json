@@ -14,7 +14,7 @@
       "organisation": "Australian Commission on Safety and Quality in Health Care",
       "url": "https://www.safetyandquality.gov.au/national-standards/nsqhs-standards",
       "use": "national safety and quality standards, clinical governance, partnering with consumers, and accreditation context",
-      "checked_on": "2026-07-05",
+      "checked_on": "2026-12-27",
       "url_check": {
         "expected_slow": true,
         "reason": "official site may time out for command-line clients; last browser verification 2026-07-05; direct checks blocked 2026-10-01, fresh browser/manual verification required before public release (see docs/source-freshness-audit-2026-10-01.md)"
