@@ -7,7 +7,7 @@ Agent-native, local-first healthcare quality-improvement (QI) and clinical audit
 - Local tests are the proof; GitHub Actions stays off the paid path (for this public repository, free GitHub Actions CI also runs the 12-job matrix on every push and PR and must pass before merge).
 - Change gate: `./scripts/verify_changed.sh` (`python3 -m pytest -q`, `python3 -m compileall improvement_guru tests scripts`, `python3 scripts/release_check.py`).
 - Release gate (before tags/releases): `./scripts/verify_release.sh` (adds `release_check.py --install-smoke` and `check_sources.py --dry-run`).
-- Release process: route every change through a branch and PR (`docs/RELEASE_PROCESS.md`); tags and releases go out once every check there passes, and public announcements require Moeed's explicit approval.
+- Release process: route every change through a branch and PR (`docs/RELEASE_PROCESS.md`); tags and releases go out once every check there passes. Public announcements require Moeed's explicit approval.
 
 ## 3. Rules it must follow
 - No patient-identifiable data anywhere in the repository, fixtures, or logs (synthetic data only, using the NHS England `999` test-range convention for NHS numbers).
