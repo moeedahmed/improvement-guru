@@ -7,7 +7,7 @@ Agent-native, local-first healthcare quality-improvement (QI) and clinical audit
 - Local tests are the proof; GitHub Actions stays off the paid path (for this public repository, free GitHub Actions CI also runs the 12-job matrix on every push and PR and must pass before merge).
 - Change gate: `./scripts/verify_changed.sh` (`python3 -m pytest -q`, `python3 -m compileall improvement_guru tests scripts`, `python3 scripts/release_check.py`).
 - Release gate (before tags/releases): `./scripts/verify_release.sh` (adds `release_check.py --install-smoke` and `check_sources.py --dry-run`).
-- Release process: route every change through a branch and PR (`docs/RELEASE_PROCESS.md`); tags and public announcements require Moeed's explicit approval.
+- Release process: route every change through a branch and PR (`docs/RELEASE_PROCESS.md`); tags and releases go out once every check there passes. Public announcements require Moeed's explicit approval.
 
 ## 3. Rules it must follow
 - No patient-identifiable data anywhere in the repository, fixtures, or logs (synthetic data only, using the NHS England `999` test-range convention for NHS numbers).
@@ -27,7 +27,8 @@ Agent-native, local-first healthcare quality-improvement (QI) and clinical audit
 
 ## 5. Dated decisions log
 - **2026-12-10:** `AGENTS.md` is the single notes file in this repository and `CLAUDE.md` has been removed, because Claude Code v2.1.277+, Codex, Cursor, and Antigravity all read `AGENTS.md` natively when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists; every Mac session checks at close that `AGENTS.md` is still current (Moeed, 10 Dec 2026 01:51 & 02:00 UK).
-- **2026-10-01:** Public releases, published tags, and announcements require Moeed's explicit yes and green 12-job PR CI (`docs/RELEASE_PROCESS.md`).
+- **2027-01-01:** Finished, checked releases and tags no longer wait for Moeed's yes (Moeed, 1 Jan 2027, 23:36 UK). Announcements still do.
+- **2026-10-01:** Public releases and published tags require green 12-job PR CI (`docs/RELEASE_PROCESS.md`).
 
 ## 6. End-of-session check
 At the end of every Mac session:
@@ -64,7 +65,7 @@ See `SAFETY.md`. The de-id scanner is assistive pattern-matching, not proof of a
 - Commit messages: conventional commits (feat/fix/chore/docs)
 - Never use real patient-identifiable data anywhere in this repo, including test fixtures — synthetic data only (NHS England `999` test-range convention for NHS numbers)
 - Never remove the `SAFETY.md` boundaries when editing skill guides or docs
-- Public releases, published tags and announcements need Moeed's explicit yes and go through a pull request (`docs/RELEASE_PROCESS.md`). This is stricter than the Release line in the product standard below, so it wins.
+- Public releases and published tags go through a pull request and every check in `docs/RELEASE_PROCESS.md`. Announcements need Moeed's explicit yes.
 
 ---
 

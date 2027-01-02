@@ -29,8 +29,10 @@ Before any tag, run `./scripts/verify_release.sh` locally on the intended
 release commit. This offline gate adds an isolated package-install smoke test
 and source-list dry-run to the change gate; it does not prove live source URLs.
 Complete the separate public-release checks in [Release readiness](RELEASE_READINESS.md).
-Create a tag or GitHub release only after Moeed explicitly says yes to that
-release. This process authorises no PyPI upload or deployment.
+Create a tag or GitHub release once those checks, an independent review, a
+secret scan and a tested undo pass. It needs no separate yes from Moeed (his
+decision, 1 Jan 2027). Announcements still do. This process authorises no PyPI
+upload or deployment.
 
 Follow the [rollback playbook](rollback.md) for a bad commit or published
 version. Route revert and fix commits through the same branch-to-PR checks.
